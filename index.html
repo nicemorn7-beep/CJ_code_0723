@@ -1,12 +1,195 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>오늘 뭐 먹지?</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 강사 OOO 디지털 명함</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.9), transparent 28%),
+        linear-gradient(135deg, #dff5ff 0%, #bdeeff 48%, #ecfbff 100%);
+      color: #173142;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+      padding: 32px 18px;
+    }
+
+    .card {
+      width: min(100%, 430px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: 0 24px 70px rgba(64, 157, 196, 0.28);
+      backdrop-filter: blur(18px);
+    }
+
+    .top-line {
+      height: 7px;
+      background: linear-gradient(90deg, #1c9bd1, #76d7c8, #f5c86a);
+    }
+
+    .content {
+      padding: 38px 34px 34px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      color: #0b6f99;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .badge::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #28b8d8;
+      box-shadow: 0 0 0 6px rgba(40, 184, 216, 0.15);
+    }
+
+    h1 {
+      margin: 0;
+      color: #102536;
+      font-size: clamp(40px, 12vw, 58px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .role {
+      margin: 12px 0 26px;
+      color: #42697c;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .intro {
+      margin: 0 0 30px;
+      color: #31596b;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .links {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 54px;
+      padding: 12px 14px;
+      border: 1px solid rgba(88, 178, 212, 0.22);
+      border-radius: 8px;
+      background: rgba(247, 253, 255, 0.78);
+      color: #173142;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact:hover {
+      transform: translateY(-2px);
+      border-color: rgba(28, 155, 209, 0.55);
+      box-shadow: 0 12px 28px rgba(36, 139, 181, 0.14);
+    }
+
+    .icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #e1f7ff;
+      color: #0b84b5;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .label {
+      display: block;
+      margin-bottom: 3px;
+      color: #6d8a99;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .value {
+      display: block;
+      overflow-wrap: anywhere;
+      color: #173142;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(89, 162, 191, 0.22);
+      color: #658393;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 420px) {
+      .content {
+        padding: 32px 24px 28px;
+      }
+
+      .contact {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-label="AI 강사 OOO 디지털 명함">
+    <div class="top-line"></div>
+    <section class="content">
+      <div class="badge">AI Instructor</div>
+      <h1>OOO</h1>
+      <p class="role">AI 강사</p>
+      <p class="intro">
+        일상과 업무에 바로 적용할 수 있는 AI 활용법을 쉽고 실용적으로 안내합니다.
+      </p>
+
+      <div class="links">
+        <a class="contact" href="mailto:ooo.kim@example.com">
+          <span class="icon" aria-hidden="true">@</span>
+          <span>
+            <span class="label">Email</span>
+            <span class="value">ooo.kim@example.com</span>
+          </span>
+        </a>
+
+        <a class="contact" href="https://blog.example.com" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true">B</span>
+          <span>
+            <span class="label">Blog</span>
+            <span class="value">blog.example.com</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="footer">
+        AI 교육, 생성형 AI 실습, 업무 자동화 강의 문의를 환영합니다.
+      </p>
+    </section>
+  </main>
+</body>
 </html>
